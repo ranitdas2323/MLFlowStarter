@@ -58,13 +58,78 @@ Build a machine learning classification model to predict Iris flower species usi
 
 ---
 
+## Project 02: House Price Prediction with MLflow
+
+**Project Directory:** `1-MLproject/`
+
+### Project Objective
+
+Build a machine learning regression model to predict house prices using the California Housing dataset and explore MLflow for hyperparameter tuning, experiment tracking, model evaluation, model logging, and model registration.
+
+### Technologies Used
+
+- Python
+- Scikit-learn
+- MLflow
+- Pandas
+- NumPy
+- GridSearchCV
+- Random Forest Regressor
+- Jupyter Notebook
+- VS Code
+
+### Key Implementations
+
+**1. Data Preparation**
+- Loaded the California Housing dataset using Scikit-learn.
+- Prepared input features and target values.
+- Split the dataset into training and testing sets.
+
+**2. Model Development**
+- Implemented Random Forest Regressor.
+- Performed hyperparameter tuning using GridSearchCV.
+- Used 3-fold cross-validation.
+- Evaluated the best model using Mean Squared Error (MSE).
+
+**3. MLflow Experiment Tracking**
+- Configured the MLflow Tracking URI.
+- Logged the best hyperparameters.
+- Logged model evaluation metrics.
+- Tracked the experiment results in the MLflow UI.
+
+**4. Model Logging & Registry**
+- Logged the best Random Forest model.
+- Generated model signatures using `infer_signature`.
+- Registered the best model in MLflow Model Registry.
+- Created a registered model version.
+
+**5. Model Evaluation**
+- Selected the best model using GridSearchCV.
+- Generated predictions on test data.
+- Calculated Mean Squared Error.
+- Identified the best hyperparameter combination.
+
+### Best Model Results
+
+| Parameter | Best Value |
+|---|---|
+| Model | Random Forest Regressor |
+| n_estimators | 200 |
+| max_depth | None |
+| min_samples_split | 5 |
+| min_samples_leaf | 1 |
+| Cross-validation | 3-Fold |
+| Total Fits | 72 |
+| Mean Squared Error | 0.24685 |
+| Registered Model | Best Randomforest Model |
+| Model Version | 1 |
+
+---
+
 ## MLflow Configuration
 
 | Component | Configuration |
 |---|---|
-| Experiment Name | `MLFLOW Quickstart2` |
-| Registered Model | `tracking-quickstart` |
-| Model Artifact | `iris_model` |
 | Tracking URI | `http://127.0.0.1:5000` |
 | MLflow Version | `3.14.0` |
 | Python Version | `3.10.20` |
@@ -72,6 +137,8 @@ Build a machine learning classification model to predict Iris flower species usi
 ---
 
 ## Machine Learning Workflow
+
+### Project 01: Iris Flower Classification
 
 ```text
        Iris Dataset
@@ -110,6 +177,48 @@ Build a machine learning classification model to predict Iris flower species usi
    Actual vs Predicted Results
 ```
 
+### Project 02: House Price Prediction
+
+```text
+    California Housing Dataset
+               |
+               v
+        Data Preparation
+               |
+               v
+         Train-Test Split
+               |
+               v
+     Random Forest Regressor
+               |
+               v
+       Hyperparameter Tuning
+               |
+               v
+            GridSearchCV
+               |
+               v
+       Best Model Selection
+               |
+               v
+     MLflow Experiment Tracking
+               |
+               v
+       Parameters & Metrics
+               |
+               v
+          Model Logging
+               |
+               v
+          Model Registry
+               |
+               v
+        Model Registration
+               |
+               v
+          Model Evaluation
+```
+
 ---
 
 ## Repository Structure
@@ -123,7 +232,8 @@ MLFlowStarter/
 ├── requirements.txt
 │
 └── 1-MLproject/
-    └── gettingstarted.ipynb
+    ├── gettingstarted.ipynb
+    └── housepricepredict.ipynb
 ```
 
 ---
@@ -168,14 +278,15 @@ pip install -r requirements.txt
 mlflow server --host 127.0.0.1 --port 5000
 ```
 
-### 7. Open the Notebook
+### 7. Open the Notebooks
 
 Open the following notebooks in VS Code or Jupyter Notebook:
 
 - `get-started.ipynb`
 - `1-MLproject/gettingstarted.ipynb`
+- `1-MLproject/housepricepredict.ipynb`
 
-Run the notebook cells to explore the machine learning and MLflow workflow.
+Run the notebook cells to explore the machine learning and MLflow workflows.
 
 ---
 
@@ -184,8 +295,13 @@ Run the notebook cells to explore the machine learning and MLflow workflow.
 - Python Programming
 - Machine Learning
 - Classification Algorithms
+- Regression Algorithms
 - Logistic Regression
+- Random Forest Regressor
 - Scikit-learn
+- Hyperparameter Tuning
+- GridSearchCV
+- Cross-Validation
 - MLflow Experiment Tracking
 - Parameter and Metric Logging
 - Model Signature and Artifact Logging
